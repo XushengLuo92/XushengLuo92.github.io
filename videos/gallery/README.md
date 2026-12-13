@@ -32,11 +32,11 @@ New clips use H.264, yuv420p, and MP4 fast-start, with a maximum resolution of 1
 
 Background examples from other organizations, presentation screen recordings, and redundant variants were not included. No source Keynote is needed to serve the gallery.
 
-To add a demonstration, add a static article to `gallery.html`, an MP4 here, and a JPEG poster in `images/gallery/`. Keep topic counts and the overview total in sync.
+To add a demonstration, add a static article to the gallery in `index.html`, an MP4 here, and a JPEG poster in `images/gallery/`. Keep topic counts and the overview total in sync.
 
 ## Task-description sources
 
-Task blocks in `gallery.html` use the embedded instructions in the clips and extracted Keynote slide text.
+Gallery task blocks in `index.html` use the embedded instructions in the clips and extracted Keynote slide text.
 
 - Hardware handover: green, orange, blue (Slide-10724412).
 - Chain handover: yellow, blue, red (Slide-10724414).
@@ -66,7 +66,7 @@ The two corresponding cards in “Scalable planning with temporal logic” now u
 | Building-wide service tasks | `building-service-ltl.mp4` | `Hierarchical-LTL-STAP/demo/generated/scenario_04.mp4` | 34.03 s |
 | Coordinating recurring team visits | `recurring-team-visits-ltl.mp4` | `LTL_MRTA/demo/generated/case_09.mp4` | 71.53 s |
 
-Both clips retain the source H.264 streams at 1920 × 1080 and 30 fps, remuxed with MP4 fast-start. Their JPEG posters are extracted at four seconds. The office video uses the original planner execution with `--cost=minmax`, without added collision avoidance or parking. The grid video uses 12 robots and the collision-avoiding planner. Task copy now identifies the actual scenario and case shown; the previous TRO22 excerpt limitation above applies only to the old clip. The old media are retained for existing references, including publication-page players.
+Both clips retain the source H.264 streams at 1920 × 1080 and 30 fps, remuxed with MP4 fast-start. Their JPEG posters are extracted at four seconds. The office video uses the original planner execution with `--cost=minmax`, without added collision avoidance or parking. The grid video uses 12 robots and the collision-avoiding planner. Task copy now identifies the actual scenario and case shown; the previous TRO22 excerpt limitation above applies only to the old clip. The matching publication players on the homepage also use the updated videos.
 
 ### Hierarchical-LTL warehouse replay
 

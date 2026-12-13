@@ -18,13 +18,13 @@
     });
     status.textContent = topic === 'all'
       ? `Showing all ${count} demonstrations`
-      : `Showing ${count} demonstrations · ${topics.find(section => section.dataset.topic === topic).querySelector('h2').textContent}`;
+      : `Showing ${count} demonstrations · ${topics.find(section => section.dataset.topic === topic).querySelector('.topic-heading h3').textContent}`;
   }
 
   filters.forEach(button => button.addEventListener('click', () => showTopic(button.dataset.topic)));
   // Keep linked demonstrations visible, including after a topic has been filtered.
-  function revealLinkedDemo() {
-    const target = document.getElementById(location.hash.slice(1));
+  function revealLinkedDemo(hash) {
+    const target = document.getElementById(hash.slice(1));
     const section = target?.closest('.gallery-topic');
     if (section) {
       showTopic(section.dataset.topic);
@@ -34,8 +34,12 @@
       target.scrollIntoView({ block: 'start' });
     }
   }
-  window.addEventListener('hashchange', revealLinkedDemo);
-  revealLinkedDemo();
+  window.addEventListener('hashchange', () => revealLinkedDemo(location.hash));
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link && link.hash === location.hash) revealLinkedDemo(link.hash);
+  });
+  revealLinkedDemo(location.hash);
   document.querySelector('.gallery-toolbar').hidden = false;
 
   // A gallery should never play multiple demonstrations at once.
