@@ -5,6 +5,7 @@
   --accent: #823c46;
   --tint: #f5f2ef;
   --line: #e1dedb;
+  --section-title: clamp(1.65rem, 2.6vw, 2.05rem);
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
@@ -13,7 +14,7 @@ body {
   margin: 0;
   color: var(--ink);
   background: var(--paper);
-  font: 16px/1.65 var(--sans);
+  font: 0.96875rem/1.65 var(--sans);
   -webkit-font-smoothing: antialiased;
 }
 h1, h2, h3, h4, p, figure { margin: 0; }
@@ -21,11 +22,10 @@ h1, h2, h3, h4 {
   font-family: var(--serif);
   font-weight: 400;
   line-height: 1.13;
-  text-wrap: balance;
 }
-h1 { font-size: 2.25rem; letter-spacing: -.045em; }
-h2 { font-size: clamp(1.85rem, 3vw, 2.35rem); letter-spacing: -.035em; }
-h3 { font-size: 1.55rem; letter-spacing: -.025em; }
+h1 { font-size: 2rem; letter-spacing: -.045em; }
+h2 { font-size: var(--section-title); letter-spacing: -.035em; }
+h3 { font-size: 1.4rem; letter-spacing: -.025em; }
 a { color: var(--accent); text-underline-offset: .22em; text-decoration-color: #c7aaa9; }
 a:hover { color: #53212a; text-decoration-color: currentColor; }
 button, input { color: inherit; font: inherit; }
@@ -52,7 +52,6 @@ html { scroll-padding-top: 28px; }
   grid-template-columns: 226px minmax(0, 1fr);
   column-gap: clamp(40px, 6vw, 90px);
   align-items: start;
-  border-top: 2px solid var(--ink);
   padding-top: clamp(30px, 3vw, 48px);
 }
 .site-header {
@@ -77,9 +76,7 @@ html { scroll-padding-top: 28px; }
 #site-nav a[aria-current]::before { background: currentColor; }
 #site-nav a:hover, .byline a:hover { text-decoration: underline; }
 .introduction { padding-bottom: 34px; }
-.introduction > h2 { font-size: clamp(42px, 4.7vw, 70px); line-height: 1.04; letter-spacing: -.047em; }
-.introduction > h2 em { font-weight: 400; color: var(--accent); }
-.intro-copy { font-size: clamp(16px, 1.4vw, 18px); max-width: 70ch; margin-top: 22px; line-height: 1.65; }
+.intro-copy { font-size: 1rem; line-height: 1.65; }
 .intro-copy a { color: inherit; }
 .opening { margin-top: 13px; font-size: 14px; }
 .paper-kicker {
@@ -98,9 +95,20 @@ summary { color: var(--accent); }
 #research-directions { margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line); }
 #research-directions > summary h2 { display: inline; margin-left: 4px; color: var(--ink); }
 .research-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px 28px; padding-block: 14px; }
-.research-item h3 { font-size: 21px; }
+.research-item h3 { display: flex; align-items: flex-start; gap: 9px; font-size: 20px; }
+.research-item h3 svg {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  margin-top: .07em;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .research-item p { margin-top: 6px; color: var(--muted); font-size: 15px; }
-.gallery-section summary span { font: 400 clamp(1.85rem, 3vw, 2.35rem)/1.12 var(--serif); letter-spacing: -.035em; color: var(--ink); }
+.gallery-section summary span { font: 400 var(--section-title)/1.12 var(--serif); letter-spacing: -.035em; color: var(--ink); }
 #gallery > summary small { margin-left: 12px; color: var(--muted); }
 .gallery-description { margin-block: 12px 20px; }
 .gallery-section .demo-task summary span { font: inherit; }
@@ -109,9 +117,8 @@ summary { color: var(--accent); }
 .button { display: inline-block; background: var(--accent); padding: 8px 16px; color: white; border-radius: 2px; text-decoration: none; }
 .button:hover { background: #612a32; color: white; }
 .button span { padding-left: 4px; }
-.lab-intro { max-width: 66ch; }
 .facility { margin-top: 28px; }
-.facility .section-heading h3 { font-size: 24px; }
+.facility .section-heading h3 { font-size: 22px; }
 .facility-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 22px; }
 .facility-pair { grid-column: span 2; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: inherit; }
 .facility-card figcaption { padding-top: 12px; }
@@ -140,8 +147,8 @@ summary { color: var(--accent); }
 .publication-note { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 12px; margin-top: 18px; }
 .publication { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; align-items: start; border-bottom: 1px solid var(--line); padding-block: 20px; }
 .publication-media { margin-top: 5px; font-size: 13px; }
-.publication-media :is(img, video) { margin-top: 8px; width: min(100%, 420px); height: auto; aspect-ratio: 16/9; object-fit: contain; background: var(--tint); }
-.publication h3 { margin: 0 0 6px; font-size: 23px; line-height: 1.24; }
+.publication-media :is(img, video) { margin-top: 8px; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: contain; background: var(--tint); }
+.publication h3 { margin: 0 0 6px; font-size: 21px; line-height: 1.24; }
 .paper-details { font-size: 14px; color: var(--muted); }
 .paper-details strong { color: var(--ink); }
 .paper-links { gap: 18px; margin-top: 8px; }
@@ -152,7 +159,7 @@ summary { color: var(--accent); }
 .prospective-intro h2 { margin-bottom: 14px; }
 .prospective-actions, .prospective-links { margin-top: 18px; }
 .opportunity-note { padding: 24px; background: var(--tint); }
-.opportunity-note h3, .prospective-section-heading h3 { font-size: 25px; }
+.opportunity-note h3, .prospective-section-heading h3 { font-size: 23px; }
 .opportunity-note dl > div + div { margin-top: 9px; }
 .opportunity-note dt, .opportunity-note > p { color: var(--muted); font-size: 13px; }
 .opportunity-note dd { margin: 0; }
@@ -185,7 +192,7 @@ summary { color: var(--accent); }
   .identity { display: grid; grid-template-columns: 80px minmax(0, 1fr); align-items: start; gap: 0 17px; }
   .portrait { grid-row: 1 / 4; width: 80px; height: 100px; }
   .byline { margin: 0 0 5px; }
-  .byline h1 { font-size: 30px; }
+  .byline h1 { font-size: 1.75rem; }
   .byline p { font-size: 13px; margin-top: 3px; }
   .profile-links, .profile-email { grid-column: 2; }
   .profile-email { margin-top: 3px; }
@@ -206,8 +213,6 @@ summary { color: var(--accent); }
   #site-nav [aria-current] { text-decoration: underline; text-underline-offset: 4px; }
 }
 @media (max-width: 540px) {
-  .introduction > h2 { font-size: clamp(36px, 9vw, 47px); }
-  .intro-copy { margin-top: 16px; }
   .research-grid, .prospective-hero-grid { grid-template-columns: 1fr; }
   .prospective-hero-grid { gap: 20px; }
   .publication { display: block; }
